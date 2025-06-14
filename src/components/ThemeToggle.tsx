@@ -1,19 +1,15 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import { Button } from "react-bootstrap";
+import { ThemeContext } from "../context/ThemeContext";
 
 const ThemeToggle = () => {
-	const [theme, setTheme] = useState(() => {
-		return localStorage.getItem("theme") || "light";
-	});
+	const context = useContext(ThemeContext);
 
-	useEffect(() => {
-		document.body.setAttribute("data-bs-theme", theme);
-		localStorage.setItem("theme", theme);
-	}, [theme]);
+	if (!context) {
+		throw new Error("ThemeToggle not used in ThemeContextProvider");
+	}
 
-	const toggleTheme = () => {
-		setTheme(theme === "light" ? "dark" : "light");
-	};
+	const { theme, toggleTheme } = context;
 
 	return (
 		<Button
