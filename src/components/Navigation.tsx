@@ -8,7 +8,6 @@ import useGenreList from "../hooks/useGenreList";
 
 function Navigation() {
 	const { data: genreList, error, isLoading } = useGenreList();
-	console.log(genreList, error, isLoading);
 
 	if (error) {
 		throw new Error(

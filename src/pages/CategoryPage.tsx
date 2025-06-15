@@ -3,12 +3,10 @@ import useCategoryMovieList from "../hooks/useCategoryMovieList";
 import LoadingSpinner from "../components/LoadingSpinner";
 import AlertError from "../components/Alerts/AlertError";
 import { useEffect } from "react";
-import { useQueryClient } from "@tanstack/react-query";
 
 const CategoryPage = () => {
 	const { category } = useParams() || "Fail";
 
-	const queryClient = useQueryClient();
 	const navigate = useNavigate();
 
 	useEffect(() => {
@@ -20,7 +18,7 @@ const CategoryPage = () => {
 				state: { key: "category", invalidParam: category },
 			});
 		}
-	}, [category, navigate, queryClient]);
+	}, [category, navigate]);
 
 	const { data, error, isLoading } = useCategoryMovieList(category!);
 	console.log("Category page:", data, error, isLoading);
