@@ -3,6 +3,7 @@ import useCategoryMovieList from "../hooks/useCategoryMovieList";
 import LoadingSpinner from "../components/LoadingSpinner";
 import AlertError from "../components/Alerts/AlertError";
 import { useEffect } from "react";
+import MovieListItems from "../components/MovieListItems";
 
 const CategoryPage = () => {
 	const { category } = useParams() || "Fail";
@@ -21,12 +22,33 @@ const CategoryPage = () => {
 	}, [category, navigate]);
 
 	const { data, error, isLoading } = useCategoryMovieList(category!);
-	console.log("Category page:", data, error, isLoading);
 
 	return (
 		<>
+			{data && category && (
+				<>
+					<h1 className="p-2">
+						{category
+							.split("_")
+							.map(
+								(word) =>
+									word.charAt(0).toUpperCase() + word.slice(1)
+							)
+							.join(" ")}{" "}
+						<span className="fs-6 text-secondary fw-lighter fst-italic">
+							Showing {data.results.length} results
+						</span>
+					</h1>
+				</>
+			)}
 			{isLoading && <LoadingSpinner />}{" "}
 			{error && <AlertError variant="warning" err={error.message} />}
+			{data && data.total_results && (
+				<MovieListItems
+					movies={data.results}
+					isRanked={category === "top_rated" ? true : false}
+				/>
+			)}
 		</>
 	);
 };

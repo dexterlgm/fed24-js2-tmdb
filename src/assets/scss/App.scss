@@ -1,5 +1,7 @@
 @import "bootstrap/scss/bootstrap";
 
+$rating-color: #ebc660;
+
 html,
 body,
 #root {
@@ -34,6 +36,31 @@ body,
 #genres-nav-dropdown + .dropdown-menu {
 	max-height: 60vh;
 	overflow-y: scroll;
+}
+
+.movie-list-img:hover {
+	filter: brightness(110%);
+}
+
+.movie-rank {
+	filter: drop-shadow(3px 3px 3px #000000);
+	width: 2.5rem;
+	height: 2.5rem;
+	color: rgb(247, 247, 247);
+	border: solid;
+	border-width: 2px;
+	border-color: $rating-color;
+	border-radius: 50%;
+	background-color: #ecb61c;
+}
+
+.movie-rank > p {
+	text-shadow: (1px 1px 5px #353535);
+	padding-top: 15%;
+}
+
+.movie-items-rating {
+	color: $rating-color;
 }
 
 @include media-breakpoint-up(sm) {
