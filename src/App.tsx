@@ -25,7 +25,8 @@ function App() {
 						<Route path="/genre/:id" element={<GenrePage />} />
 						<Route path="/:category" element={<CategoryPage />} />
 
-						<Route path="/*" element={<NotFoundPage />} />
+						<Route path="/404" element={<NotFoundPage />} />
+						<Route path="*" element={<NotFoundPage />} />
 					</Routes>
 				</Container>
 				<Footer />
