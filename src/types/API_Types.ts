@@ -58,18 +58,18 @@ export interface Actor {
 	};
 }
 
+export interface Movies {
+	id: number;
+	title: string;
+	vote_average: number;
+	poster_path: string;
+	release_date: string;
+}
 export interface MovieList {
 	page: number;
 	total_pages: number;
 	total_results: number;
-	results: [
-		{
-			id: number;
-			title: string;
-			vote_average: number;
-			poster_path: string;
-		}
-	];
+	results: Movies[];
 }
 
 export interface GenreList {

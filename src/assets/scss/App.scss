@@ -63,6 +63,10 @@ body,
 	color: $rating-color;
 }
 
+.pagination > li > button {
+	border-radius: 0;
+}
+
 @include media-breakpoint-up(sm) {
 	#brand-theme-wrapper {
 		width: 30%;

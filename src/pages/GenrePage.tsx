@@ -6,6 +6,7 @@ import AlertError from "../components/Alerts/AlertError";
 import MovieListItems from "../components/MovieListItems";
 import { useQueryClient } from "@tanstack/react-query";
 import type { GenreList } from "../types/API_Types";
+import BrowsePagination from "../components/BrowsePagination";
 
 const GenrePage = () => {
 	const navigate = useNavigate();
@@ -46,6 +47,14 @@ const GenrePage = () => {
 
 	console.log("Genre page:", data, error, isLoading);
 
+	useEffect(() => {
+		setPage(Number(searchParams.get("page")) || 1);
+	}, [searchParams]);
+
+	const handlePageSwitch = (pageNum: string) => {
+		setSearchParams({ page: pageNum });
+	};
+
 	return (
 		<>
 			{data && (
@@ -64,6 +73,14 @@ const GenrePage = () => {
 
 			{data && data.total_results && (
 				<MovieListItems movies={data.results} isRanked={false} />
+			)}
+
+			{data && data.total_results && (
+				<BrowsePagination
+					page={data.page}
+					last_page={data.total_pages <= 500 ? data.total_pages : 500}
+					onPageSwitch={handlePageSwitch}
+				/>
 			)}
 		</>
 	);
