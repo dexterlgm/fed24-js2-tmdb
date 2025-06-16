@@ -32,7 +32,11 @@ const MovieListItems: React.FC<MovieListItemsProps> = ({
 						<Link to={`/movie/${movie.id}`}>
 							<Card.Img
 								variant="top"
-								src={`https://image.tmdb.org/t/p/w500/${movie.poster_path}`}
+								src={
+									movie.poster_path
+										? `https://image.tmdb.org/t/p/w500/${movie.poster_path}`
+										: "https://placehold.co/500x750?text=No+Poster"
+								}
 								alt={`Poster for ${movie.title}`}
 								className="movie-list-img"
 							/>
