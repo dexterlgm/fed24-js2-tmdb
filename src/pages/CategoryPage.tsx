@@ -4,6 +4,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import AlertError from "../components/Alerts/AlertError";
 import { useEffect } from "react";
 import MovieListItems from "../components/MovieListItems";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 const CategoryPage = () => {
 	const { category } = useParams() || "Fail";
@@ -23,18 +24,21 @@ const CategoryPage = () => {
 
 	const { data, error, isLoading } = useCategoryMovieList(category!);
 
+	const categoryTitle = category
+		? category
+				.split("_")
+				.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+				.join(" ")
+		: "TMDb";
+
+	useDocumentTitle(`TMDb - ${categoryTitle}`);
+
 	return (
 		<>
 			{data && category && (
 				<>
 					<h1 className="p-2">
-						{category
-							.split("_")
-							.map(
-								(word) =>
-									word.charAt(0).toUpperCase() + word.slice(1)
-							)
-							.join(" ")}{" "}
+						{categoryTitle}{" "}
 						<span className="fs-6 text-secondary fw-lighter fst-italic">
 							Showing {data.results.length} results
 						</span>

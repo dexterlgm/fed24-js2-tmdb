@@ -7,6 +7,7 @@ import MovieListItems from "../components/MovieListItems";
 import { useQueryClient } from "@tanstack/react-query";
 import type { GenreList } from "../types/API_Types";
 import BrowsePagination from "../components/BrowsePagination";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 const GenrePage = () => {
 	const navigate = useNavigate();
@@ -54,6 +55,8 @@ const GenrePage = () => {
 	const handlePageSwitch = (pageNum: string) => {
 		setSearchParams({ page: pageNum });
 	};
+
+	useDocumentTitle(`TMDb - ${genreName}`);
 
 	return (
 		<>

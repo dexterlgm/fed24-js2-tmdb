@@ -37,7 +37,11 @@ const MovieListItems: React.FC<MovieListItemsProps> = ({
 										? `https://image.tmdb.org/t/p/w500/${movie.poster_path}`
 										: "https://placehold.co/500x750?text=No+Poster"
 								}
-								alt={`Poster for ${movie.title}`}
+								alt={
+									movie.poster_path
+										? `Poster for ${movie.title}`
+										: "Placeholder, no poster for this movie"
+								}
 								className="movie-list-img"
 							/>
 						</Link>
