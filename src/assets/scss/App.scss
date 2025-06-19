@@ -67,6 +67,10 @@ body,
 	border-radius: 0;
 }
 
+.accordion-image {
+	width: 2em;
+}
+
 @include media-breakpoint-up(sm) {
 	#brand-theme-wrapper {
 		width: 30%;
