@@ -6,10 +6,22 @@ import useDocumentTitle from "../hooks/useDocumentTitle";
 import { Container } from "react-bootstrap";
 
 const NotFoundPage = () => {
+	interface LocationStateParams {
+		key: string;
+		invalidParam: string | number;
+	}
+
 	const queryClient = useQueryClient();
+	// const location = useLocation();
+	// const key: string = location.state?.key;
+	// const invalidParam: string | number = location.state?.invalidParam;
+
 	const location = useLocation();
-	const key = location.state?.key;
-	const invalidParam = location.state?.invalidParam;
+
+	const state = location.state as LocationStateParams | undefined;
+
+	const key = state?.key;
+	const invalidParam = state?.invalidParam;
 	const navigate = useNavigate();
 
 	useEffect(() => {

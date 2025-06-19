@@ -7,7 +7,7 @@ import {
 } from "../types/API_Types";
 
 const BASE_URL = "https://api.themoviedb.org/3";
-const API_Token = import.meta.env.VITE_API_TOKEN || "";
+const API_Token: string = import.meta.env.VITE_API_TOKEN || "";
 
 const config = {
 	headers: { Authorization: `Bearer ${API_Token}` },
