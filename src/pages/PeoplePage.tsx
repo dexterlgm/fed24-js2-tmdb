@@ -3,12 +3,15 @@ import AlertError from "../components/Alerts/AlertError";
 import LoadingSpinner from "../components/LoadingSpinner";
 import useGetPerson from "../hooks/useGetPerson";
 import SinglePageWrapper from "../components/SinglePageWrapper";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 const PeoplePage = () => {
 	const { id } = useParams();
 	const personId = Number(id);
 
 	const { data, error, isLoading } = useGetPerson(personId);
+
+	useDocumentTitle(data ? `TMDb - ${data.name}` : "TMDb");
 
 	return (
 		<>

@@ -3,12 +3,15 @@ import useGetMovie from "../hooks/useGetMovie";
 import LoadingSpinner from "../components/LoadingSpinner";
 import AlertError from "../components/Alerts/AlertError";
 import SinglePageWrapper from "../components/SinglePageWrapper";
+import useDocumentTitle from "../hooks/useDocumentTitle";
 
 const MoviePage = () => {
 	const { id } = useParams();
 	const movieId = Number(id);
 
 	const { data, error, isLoading } = useGetMovie(movieId);
+
+	useDocumentTitle(data ? `TMDb - ${data.title}` : "TMDb");
 
 	return (
 		<>
