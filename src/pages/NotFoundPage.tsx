@@ -1,8 +1,9 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { deleteInvalidQuery } from "../utils/reactQueryUtils";
 import useDocumentTitle from "../hooks/useDocumentTitle";
+import { Container } from "react-bootstrap";
 
 const NotFoundPage = () => {
 	const queryClient = useQueryClient();
@@ -21,7 +22,16 @@ const NotFoundPage = () => {
 
 	useDocumentTitle(`TMDb - 404`);
 
-	return <div>NotFoundPage</div>;
+	return (
+		<Container
+			fluid
+			className="d-flex flex-grow-1 align-items-center justify-content-center flex-column text-center"
+		>
+			<h1>Page not found!</h1>
+			<h4>We couldn't find the page you were looking for.</h4>
+			<Link to={"/"}>Go Home</Link>
+		</Container>
+	);
 };
 
 export default NotFoundPage;
