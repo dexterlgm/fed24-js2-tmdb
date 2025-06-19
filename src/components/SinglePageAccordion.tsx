@@ -18,7 +18,7 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 				{data.movie_credits &&
 					data.movie_credits.cast &&
 					data.movie_credits.cast.length > 0 && (
-						<Accordion flush>
+						<Accordion flush className="single-page-accordion">
 							<Accordion.Item eventKey="0">
 								<Accordion.Header>Starred In</Accordion.Header>
 								<Accordion.Body>
@@ -31,9 +31,9 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 											</tr>
 
 											{data.movie_credits.cast.map(
-												(credit) => (
+												(credit, i) => (
 													<SinglePageAccordionContent
-														key={credit.id}
+														key={i}
 														id={credit.id}
 														name={credit.character}
 														movie={credit.title}
@@ -53,7 +53,7 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 				{data.movie_credits &&
 					data.movie_credits.crew &&
 					data.movie_credits.crew.length > 0 && (
-						<Accordion flush>
+						<Accordion flush className="single-page-accordion">
 							<Accordion.Item eventKey="1">
 								<Accordion.Header>Crew Of</Accordion.Header>
 								<Accordion.Body>
@@ -66,9 +66,9 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 											</tr>
 
 											{data.movie_credits.crew.map(
-												(credit) => (
+												(credit, i) => (
 													<SinglePageAccordionContent
-														key={credit.id}
+														key={i}
 														id={credit.id}
 														movie={credit.title}
 														role={credit.job}
@@ -89,7 +89,7 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 			<>
 				{/* Movie Actor Credits */}
 				{data.credits && data.credits.cast.length > 0 && (
-					<Accordion flush>
+					<Accordion flush className="single-page-accordion">
 						<Accordion.Item eventKey="0">
 							<Accordion.Header>Cast</Accordion.Header>
 							<Accordion.Body>
@@ -101,9 +101,9 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 											<th>Role</th>
 										</tr>
 
-										{data.credits.cast.map((credit) => (
+										{data.credits.cast.map((credit, i) => (
 											<SinglePageAccordionContent
-												key={credit.id}
+												key={i}
 												id={credit.id}
 												name={credit.name}
 												role={credit.character}
@@ -119,7 +119,7 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 
 				{/* Movie Crew Credits */}
 				{data.credits && data.credits.crew.length > 0 && (
-					<Accordion flush>
+					<Accordion flush className="single-page-accordion">
 						<Accordion.Item eventKey="1">
 							<Accordion.Header>Crew</Accordion.Header>
 							<Accordion.Body>
@@ -131,9 +131,9 @@ const SinglePageAccordion: React.FC<SinglePageAccordionProps> = ({ data }) => {
 											<th>Department</th>
 										</tr>
 
-										{data.credits.crew.map((credit) => (
+										{data.credits.crew.map((credit, i) => (
 											<SinglePageAccordionContent
-												key={credit.id}
+												key={i}
 												id={credit.id}
 												name={credit.name}
 												role={credit.job}
