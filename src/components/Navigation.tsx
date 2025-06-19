@@ -9,12 +9,6 @@ import useGenreList from "../hooks/useGenreList";
 function Navigation() {
 	const { data: genreList, error, isLoading } = useGenreList();
 
-	if (error) {
-		throw new Error(
-			`Error occurred while fetching genres. ${error.message}`
-		);
-	}
-
 	return (
 		<Navbar expand="sm" className="bg-body-tertiary">
 			<Container fluid className="px-4 align-content-start">

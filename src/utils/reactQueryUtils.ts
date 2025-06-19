@@ -5,7 +5,6 @@ export const deleteInvalidQuery = (
 	key: string,
 	invalidParam: string | number | undefined
 ) => {
-	console.log(key, invalidParam);
 	if (invalidParam) {
 		queryClient.removeQueries({
 			queryKey: [key, invalidParam],

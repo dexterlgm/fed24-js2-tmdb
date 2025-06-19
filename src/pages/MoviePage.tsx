@@ -10,8 +10,6 @@ const MoviePage = () => {
 
 	const { data, error, isLoading } = useGetMovie(movieId);
 
-	console.log("Movie page:", data, error, isLoading);
-
 	return (
 		<>
 			{data && <SinglePageWrapper data={data} type={"movie"} />}

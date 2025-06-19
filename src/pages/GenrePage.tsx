@@ -36,8 +36,6 @@ const GenrePage = () => {
 
 	// The the name of the genre from the navbars query
 	useEffect(() => {
-		console.log("genrelist:", genreList);
-
 		if (genreList) {
 			const genre = genreList.genres.find(
 				(genre) => genre.id === genreId
@@ -45,8 +43,6 @@ const GenrePage = () => {
 			setGenreName(genre ? genre.name : "");
 		}
 	}, [genreList, genreId]);
-
-	console.log("Genre page:", data, error, isLoading);
 
 	useEffect(() => {
 		setPage(Number(searchParams.get("page")) || 1);

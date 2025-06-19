@@ -10,8 +10,6 @@ const PeoplePage = () => {
 
 	const { data, error, isLoading } = useGetPerson(personId);
 
-	console.log("People page:", data, error, isLoading);
-
 	return (
 		<>
 			{data && <SinglePageWrapper data={data} type={"people"} />}

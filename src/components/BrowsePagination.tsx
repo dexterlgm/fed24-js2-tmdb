@@ -11,7 +11,6 @@ const BrowsePagination: React.FC<BrowsePaginationProps> = ({
 	last_page,
 	onPageSwitch,
 }) => {
-	console.log("pagination", page);
 	return (
 		<Container className="w-100 pt-4 d-flex justify-content-center">
 			<Pagination>
