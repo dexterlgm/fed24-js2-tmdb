@@ -1,5 +1,25 @@
+import { useParams } from "react-router";
+import useGetMovie from "../hooks/useGetMovie";
+import LoadingSpinner from "../components/LoadingSpinner";
+import AlertError from "../components/Alerts/AlertError";
+import SinglePageWrapper from "../components/SinglePageWrapper";
+
 const MoviePage = () => {
-	return <div>MoviePage</div>;
+	const { id } = useParams();
+	const movieId = Number(id);
+
+	const { data, error, isLoading } = useGetMovie(movieId);
+
+	console.log("Movie page:", data, error, isLoading);
+
+	return (
+		<>
+			{data && <SinglePageWrapper data={data} type={"movie"} />}
+
+			{isLoading && <LoadingSpinner />}
+			{error && <AlertError variant="warning" err={error.message} />}
+		</>
+	);
 };
 
 export default MoviePage;

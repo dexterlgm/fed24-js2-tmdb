@@ -1,11 +1,18 @@
 export interface Movie {
 	id: number;
 	title: string;
-	tagline: string;
+	overview: string;
 	vote_average: number;
+	poster_path?: string;
 	genres: [
 		{
 			id: number;
+			name: string;
+		}
+	];
+	production_companies: [
+		{
+			logo_path: string;
 			name: string;
 		}
 	];
@@ -34,7 +41,7 @@ export interface Actor {
 	name: string;
 	biography?: string;
 	known_for_department: string;
-	place_of_birth: string;
+	place_of_birth?: string;
 	profile_path?: string;
 	movie_credits: {
 		cast?: [
