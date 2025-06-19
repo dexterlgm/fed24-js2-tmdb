@@ -2,7 +2,135 @@
   "hash": "e7877d9b",
   "configHash": "3b398485",
   "lockfileHash": "9fbb4337",
-  "browserHash": "aef52371",
-  "optimized": {},
-  "chunks": {}
+  "browserHash": "d4364465",
+  "optimized": {
+    "react/jsx-dev-runtime": {
+      "src": "../../node_modules/react/jsx-dev-runtime.js",
+      "file": "react_jsx-dev-runtime.js",
+      "fileHash": "2f75ba19",
+      "needsInterop": true
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "8b96260c",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "4840b7d0",
+      "needsInterop": true
+    },
+    "react-router": {
+      "src": "../../node_modules/react-router/dist/development/index.mjs",
+      "file": "react-router.js",
+      "fileHash": "4af45f9c",
+      "needsInterop": false
+    },
+    "@tanstack/react-query": {
+      "src": "../../node_modules/@tanstack/react-query/build/modern/index.js",
+      "file": "@tanstack_react-query.js",
+      "fileHash": "c1e57084",
+      "needsInterop": false
+    },
+    "react-bootstrap": {
+      "src": "../../node_modules/react-bootstrap/esm/index.js",
+      "file": "react-bootstrap.js",
+      "fileHash": "8dc6b813",
+      "needsInterop": false
+    },
+    "@tanstack/react-query-devtools": {
+      "src": "../../node_modules/@tanstack/react-query-devtools/build/modern/index.js",
+      "file": "@tanstack_react-query-devtools.js",
+      "fileHash": "60c55825",
+      "needsInterop": false
+    },
+    "react-bootstrap/Container": {
+      "src": "../../node_modules/react-bootstrap/esm/Container.js",
+      "file": "react-bootstrap_Container.js",
+      "fileHash": "de7e63ab",
+      "needsInterop": false
+    },
+    "react-bootstrap/Nav": {
+      "src": "../../node_modules/react-bootstrap/esm/Nav.js",
+      "file": "react-bootstrap_Nav.js",
+      "fileHash": "b6673fb5",
+      "needsInterop": false
+    },
+    "react-bootstrap/Navbar": {
+      "src": "../../node_modules/react-bootstrap/esm/Navbar.js",
+      "file": "react-bootstrap_Navbar.js",
+      "fileHash": "837c747d",
+      "needsInterop": false
+    },
+    "react-bootstrap/NavDropdown": {
+      "src": "../../node_modules/react-bootstrap/esm/NavDropdown.js",
+      "file": "react-bootstrap_NavDropdown.js",
+      "fileHash": "e3068c2d",
+      "needsInterop": false
+    },
+    "axios": {
+      "src": "../../node_modules/axios/index.js",
+      "file": "axios.js",
+      "fileHash": "f6174ae6",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "HH7B3BHX-FZGHOTPE": {
+      "file": "HH7B3BHX-FZGHOTPE.js"
+    },
+    "JZI2RDCT-NRZDZREK": {
+      "file": "JZI2RDCT-NRZDZREK.js"
+    },
+    "chunk-ZBVWVFPD": {
+      "file": "chunk-ZBVWVFPD.js"
+    },
+    "chunk-TYCJHKIY": {
+      "file": "chunk-TYCJHKIY.js"
+    },
+    "chunk-UWJXRBZ7": {
+      "file": "chunk-UWJXRBZ7.js"
+    },
+    "chunk-7Q4V4ZLB": {
+      "file": "chunk-7Q4V4ZLB.js"
+    },
+    "chunk-2PNZVI4D": {
+      "file": "chunk-2PNZVI4D.js"
+    },
+    "chunk-L5KILTRA": {
+      "file": "chunk-L5KILTRA.js"
+    },
+    "chunk-UCGNHJL3": {
+      "file": "chunk-UCGNHJL3.js"
+    },
+    "chunk-IUUFDK2Y": {
+      "file": "chunk-IUUFDK2Y.js"
+    },
+    "chunk-YHQTCZ6M": {
+      "file": "chunk-YHQTCZ6M.js"
+    },
+    "chunk-ECWOLUX3": {
+      "file": "chunk-ECWOLUX3.js"
+    },
+    "chunk-HGGQ5QCU": {
+      "file": "chunk-HGGQ5QCU.js"
+    },
+    "chunk-U5KQJETE": {
+      "file": "chunk-U5KQJETE.js"
+    },
+    "chunk-O7ENEJ4P": {
+      "file": "chunk-O7ENEJ4P.js"
+    },
+    "chunk-NX324PME": {
+      "file": "chunk-NX324PME.js"
+    },
+    "chunk-Z4L4S4OG": {
+      "file": "chunk-Z4L4S4OG.js"
+    },
+    "chunk-WOOG5QLI": {
+      "file": "chunk-WOOG5QLI.js"
+    }
+  }
 }
